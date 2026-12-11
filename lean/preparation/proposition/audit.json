@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and the endpoint equalities at orders two and three lie outside this selected clause. Order one uses the explicit continuous branch.",
+      "clause": "outer-order-domain",
+      "conclusion": "The displayed upper bound is required at every selected order. The order case is independent of the choice of the two side dimensions.",
+      "definitions": "The disjunction expresses positive orders less than two or real orders greater than three. It leaves the Shannon order within the first interval.",
+      "dependencies": "The guard uses the ordinary order on the real numbers and the natural-number dimensions that follow it.",
+      "hypotheses": "The Lean implication tests only the displayed order range here. The matrix hypotheses are separately imposed after their binders.",
+      "nonvacuity": "The first interval contains order one and the second contains order four. Both admit, for example, one-dimensional density matrices.",
+      "quantifiers": "The proposition quantifies over every real order satisfying one of the two strict outer range conditions, then over a pair of finite inputs.",
+      "scope_and_credit": "The order range is the strict outer part of the 2023 authors’ Conjecture V.6, with the exact endpoints recorded as neighboring equality cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-dimensional matrix has trace zero, so the natural-number quantifier adds no zero-dimensional density input. Singular matrices of positive size are included.",
+      "clause": "finite-density-inputs",
+      "conclusion": "The bound applies to each valid pair of inputs in every finite side dimension, without an equal-dimension restriction.",
+      "definitions": "Each side system is represented by a finite complex matrix space. The trace-one positive semidefinite matrices are its density matrices.",
+      "dependencies": "The hypothesis is stated using Mathlib matrix positive semidefiniteness and the ordinary complex matrix trace.",
+      "hypotheses": "The two independent pointwise hypotheses capture four density matrices, admitting singular matrices and imposing no commutativity condition.",
+      "nonvacuity": "In each positive dimension a rank-one diagonal projector has trace one. Both bit labels can be assigned such a matrix.",
+      "quantifiers": "Both dimensions and both maps from a two-element bit type to complex matrices are universally quantified. Each map must satisfy the hypotheses at both bits.",
+      "scope_and_credit": "The classical-quantum channel model appears in equations V.1 through V.4, with normalized positive semidefinite states specified in Section IV.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditional states may coincide or may have orthogonal supports. The factors of one half are still the same in both situations.",
+      "clause": "uniform-product-inputs",
+      "conclusion": "H1 and H2 evaluate the same conditional-entropy functional on the corresponding input block pairs. Output independence is encoded by the tensor products.",
+      "definitions": "The diagonal input blocks are one half times their conditional density matrices. The two inputs are combined in a product state.",
+      "dependencies": "Complex scalar multiplication gives the half-weight blocks. The subsequent Kronecker product gives the two-channel product weights.",
+      "hypotheses": "The pointwise trace-one conditions give the two blocks of each input equal trace and total trace one. Independence is built into the construction.",
+      "nonvacuity": "Both deterministic side information and an input with no distinguishing side information fit the same uniform classical input model.",
+      "quantifiers": "The two uniform binary alphabets have two conditional matrices each. Both bit values are used for each choice of the side systems.",
+      "scope_and_credit": "The original equiprobable inputs are equation V.3 in the authors’ Section V. Equation V.6 uses the product of those inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each output block has trace one half even when the input states are singular. The marginal is the sum of those two blocks.",
+      "clause": "parity-output",
+      "conclusion": "The zero block uses the equal pairs and the one block the unequal pairs. The target evaluates the output entropy on those two blocks.",
+      "definitions": "Kronecker products describe independent quantum side registers. A pair contributes to the parity block indexed by the exclusive-or of its classical bits.",
+      "dependencies": "The product is the matrix Kronecker product on the product side basis, followed by ordinary addition and scalar multiplication.",
+      "hypotheses": "The partial trace discards the second classical output register and keeps both quantum side registers. Product input weights are one quarter.",
+      "nonvacuity": "When the two sides are one-dimensional and every input matrix is the scalar one, both output blocks are the scalar one half.",
+      "quantifiers": "The output has a block for each parity bit. Each block sums exactly the two corresponding input-bit pairs for the given inputs.",
+      "scope_and_credit": "The original joint post-gate state is equation V.6. The parity marginal used in equation V.16 is obtained by tracing out its second bit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative spectral powers are taken on the support with value zero on the kernel. Positive powers of the sandwiched blocks permit zero eigenvalues.",
+      "clause": "sandwiched-entropy",
+      "conclusion": "Taking the natural logarithm after summing the powered traces and dividing by one minus the order represents the down-arrow entropy.",
+      "definitions": "For orders other than one the scale is the side marginal raised to the sandwich exponent. The two blocks are sandwiched separately and their powered traces are summed.",
+      "dependencies": "The real matrix powers use spectral functional calculus. For positive semidefinite powers the trace is real, so taking its real part preserves the value.",
+      "hypotheses": "The two blocks are positive semidefinite with total trace one. Their supports are contained in the support of their sum, which is the actual side marginal.",
+      "nonvacuity": "Positive trace in a block gives a positive contribution on the marginal support. For scalar half-blocks the summed moment is two to the power one minus the order.",
+      "quantifiers": "The same conditional entropy is evaluated for the two input block pairs and the parity block pair at the same fixed real order.",
+      "scope_and_credit": "The functional is the sandwiched down-arrow conditional entropy of equation IV.1, using the side marginal rather than an optimized reference state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue contributes zero by continuity. This branch also avoids the vanishing order denominator of the Rényi expression.",
+      "clause": "order-one-entropy",
+      "conclusion": "Adding the block entropy values gives the joint von Neumann entropy. Subtracting the marginal entropy gives the conditional von Neumann entropy.",
+      "definitions": "The scalar continuous extension of negative x times the natural logarithm of x is applied to each matrix spectrum and traced.",
+      "dependencies": "The target expresses the matrix entropy using continuous functional calculus, the real part of the trace, and Mathlib natural logarithms.",
+      "hypotheses": "The two blocks form a density matrix with a classical binary label, and their sum is the reduced density matrix on the side system.",
+      "nonvacuity": "If the side system is one-dimensional and both blocks are one half, the conditional entropy is the natural logarithm of two.",
+      "quantifiers": "For every input pair at order one the first conditional-entropy branch applies to both inputs and the parity output.",
+      "scope_and_credit": "The source places order one in the range and describes the conjectures as Rényi generalizations of the earlier von Neumann bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the expression specializes to the formula in equation V.13. At order one the target takes the separate continuous expression.",
+      "clause": "erasure-bound-away-from-one",
+      "conclusion": "The natural logarithm encloses the baseline plus the fraction of the centered input-moment product. The result is divided by one minus the order.",
+      "definitions": "The baseline is two raised to one minus the order. Each input moment is the exponential of one minus the order times its input entropy.",
+      "dependencies": "The page-two definitions determine the baseline and moments. The equality sentence following V.16 and the order-two formula fix the grouping inside the logarithm.",
+      "hypotheses": "At any order in this branch the baseline is distinct from one, so the interpolation denominator is nonzero.",
+      "nonvacuity": "For two erasure channels the centered input moments scale with their survival probabilities, and independent survival multiplies those probabilities.",
+      "quantifiers": "The erasure expression applies at every selected order distinct from one and to both input entropies arising from the quantified channels.",
+      "scope_and_credit": "This is the erasure expression of Conjecture V.6 in the original 2023 paper, with its grouping determined from the stated equality family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural logarithm of two is strictly positive. No quotient with one minus the order is evaluated in this branch.",
+      "clause": "erasure-bound-at-one",
+      "conclusion": "It gives an upper bound on the conditional entropy of the parity at order one and agrees with the continuous limit of the erasure expression.",
+      "definitions": "The bound is the sum of the two conditional von Neumann entropies minus their product divided by the natural logarithm of two.",
+      "dependencies": "The limit follows from the first-order variations of the input moments and baseline at order one, using continuity of conditional entropy.",
+      "hypotheses": "This order branch evaluates the same marginal and parity states as the other branch and uses the order-one entropy definition.",
+      "nonvacuity": "An erasure channel has conditional entropy equal to its erasure probability times the natural logarithm of two. Independent erasures give the displayed value.",
+      "quantifiers": "Order one is within the outer range. The inequality at that order applies to all of the same finite-dimensional binary inputs.",
+      "scope_and_credit": "Hirche, Guan and Tomamichel frame the Rényi conjecture as a generalization of the earlier conjectures of Hirche and Reeb.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict intermediate range carries the reversed direction in the source. Both exact endpoint equalities have separate source locations.",
+      "clause": "universal-upper-inequality",
+      "conclusion": "The final Lean comparison uses less-than-or-equal with the parity entropy on the left, matching the upper-bound direction in V.16.",
+      "definitions": "The left side is the entropy of the parity and both side systems. The right side is the erasure curve evaluated at the two input entropies.",
+      "dependencies": "The two parity blocks and the two entropy branches supply all quantities in the final comparison. Mathlib supplies the matrix and real operations.",
+      "hypotheses": "Only the order guard and the density hypotheses restrict the universally quantified variables. Branching on order one selects the expression.",
+      "nonvacuity": "Independent binary erasure channels give equality by the product rule for surviving both erasures, which identifies the proposed envelope.",
+      "quantifiers": "The universal inequality is asserted for every permitted order and every independent pair of equiprobable binary classical-quantum inputs.",
+      "scope_and_credit": "The frozen obligation is the upper inequality explicitly posed by the three paper authors. The erasure saturation calculation explains the curve in the accompanying text.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8295bfa5ba119ff4c5392f8884ded254b12327244878472c3b48ed1e10b851dd",
+  "repository": "lean4human/L4H-20261211-041754-DFEC-RenyiQuantumInformationCombiningBinaryErasureUpperBound",
+  "reviewer_operation": "site-review--gq5o6PjRhZLMSH4E6hoke4RyvNxHkAd9oiQxkrhrqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original source directly asks the strict outer-order upper inequality for two independent uniform classical-quantum inputs. The frozen proposition quantifies over the full matrix model of that clause, implements the parity marginal and both order branches of the entropy and erasure expression, and states the upper comparison in the original direction. The equality family is explained in the manuscript and fixes the intended grouping of the printed logarithm. The intermediate reverse inequality and the exact endpoint equalities are separately located in the source.",
+  "source_digest": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638",
+  "target_id": "proposition"
+}

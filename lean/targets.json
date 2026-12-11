@@ -24,6 +24,30 @@
           "value": "在两个独立均匀比特的输入条件熵给定时，该猜想给出已知量子旁信息后异或位条件熵的锐上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one uses its continuous extension, zero eigenvalues use the support and continuity conventions, and orders two and three are separate endpoint equalities.",
+        "correspondence": {
+          "conclusion": "At each selected order the parity conditional entropy is at most the erasure expression for the two input conditional entropies. The natural logarithm encloses the entire erasure moment.",
+          "correspondence": "The real order guard, four density conditions, half-weight input blocks, quarter-weight parity blocks, support powers, conditional von Neumann branch and upper comparison are all explicit in the target.",
+          "definitions": "Equation IV.1 gives the fixed-side-marginal sandwiched entropy. Equations V.3 and V.6 give the uniform input blocks and the post-gate state. The moment and baseline definitions preceding Theorem I.2 give the erasure variables.",
+          "hypotheses": "The side dimensions are arbitrary and finite. There are two positive semidefinite trace-one matrices for each input, and independent uniform input bits supply the product weights.",
+          "reviewer": "site-review--gq5o6PjRhZLMSH4E6hoke4RyvNxHkAd9oiQxkrhrqc",
+          "scope": "This is the strict outer-order upper inequality. The reversed intermediate clause and exact endpoints have separate coordinates in the paper. Erasure-channel saturation explains the comparator as in the paper.",
+          "source_statement": "Conjecture V.6 in Section V-B on PDF page 7, equation V.16, directly poses the upper inequality. Its strict outer-order clause is the frozen question, and the following sentence identifies erasure channels as equality cases."
+        },
+        "dependencies": "The mathematical inputs are the paper’s marginal sandwiched entropy, independent classical-quantum channel construction and erasure-channel curve. The Lean file imports Mathlib for its finite matrices, spectral calculus and real functions.",
+        "domains": "All permitted real orders, two arbitrary finite complex side dimensions, and four trace-one positive semidefinite matrices with binary indices.",
+        "evidence": {
+          "audit_sha256": "7ea536eef6048779339545ad9031de32cec712bdf529ead6fe01147d6c0f4312",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8295bfa5ba119ff4c5392f8884ded254b12327244878472c3b48ed1e10b851dd"
+        },
+        "nonvacuity": "Both intervals contain valid orders, and one-dimensional side spaces with all conditional density matrices equal to the scalar one satisfy every matrix hypothesis.",
+        "preparer": "site-publication-dc900e421d8a974250cd71a5f4e5330e2b9a3e3b",
+        "reviewer": "site-review--gq5o6PjRhZLMSH4E6hoke4RyvNxHkAd9oiQxkrhrqc",
+        "source_sha256": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638",
+        "target_digest": "39e5cd50d380f327c0e5a23992690d44cb6765b77ad9dc29b3cee1b7fd949769"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -36,7 +60,7 @@
         "revision": "dc900e421d8a974250cd71a5f4e5330e2b9a3e3b",
         "sha256": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39e5cd50d380f327c0e5a23992690d44cb6765b77ad9dc29b3cee1b7fd949769"
     }
   }

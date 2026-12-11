@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following upper bound hold for every real order $\\alpha\\in(0,2)\\cup(3,\\infty)$ and every pair of independent, equiprobable binary classical–quantum inputs described below?",
+      "id": "outer-order-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (alpha : ℝ), ((0 < alpha ∧ alpha < 2) ∨ 3 < alpha) →\n  ∀ (n1 n2 : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The systems $B_1$ and $B_2$ have arbitrary finite dimensions. For $i\\in\\{1,2\\}$ and $x\\in\\{0,1\\}$, let $\\sigma_x^{(i)}$ be a positive semidefinite, trace-one complex matrix on $B_i$.",
+      "id": "finite-density-inputs",
+      "lean_fragment": "  ∀ (n1 n2 : ℕ)\n    (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    (∀ x, (s1 x).PosSemidef ∧ Matrix.trace (s1 x) = 1) →\n    (∀ x, (s2 x).PosSemidef ∧ Matrix.trace (s2 x) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input state is $\\rho_1\\otimes\\rho_2$ with\n\n$$\n\\rho_i=\\tfrac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes\\sigma_x^{(i)}.\n$$",
+      "id": "uniform-product-inputs",
+      "lean_fragment": "    let H1 := conditionalEntropy ((1 / 2 : ℂ) • s1 0) ((1 / 2 : ℂ) • s1 1)\n    let H2 := conditionalEntropy ((1 / 2 : ℂ) • s2 0) ((1 / 2 : ℂ) • s2 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Apply a controlled-NOT to the classical registers and trace out $X_2$. The two blocks of the resulting state of the parity and side information are\n\n$$\nT_y=\\tfrac14\\sum_{x=0}^1\\sigma_x^{(1)}\\otimes\\sigma_{x\\oplus y}^{(2)}\n\\qquad (y=0,1).\n$$",
+      "id": "parity-output",
+      "lean_fragment": "    let out0 := (1 / 4 : ℂ) • (s1 0 ⊗ₖ s2 0 + s1 1 ⊗ₖ s2 1)\n    let out1 := (1 / 4 : ℂ) • (s1 0 ⊗ₖ s2 1 + s1 1 ⊗ₖ s2 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a binary block-diagonal classical–quantum state with subnormalized blocks $A_0,A_1$ and side marginal $R=A_0+A_1$, the conditional entropy is the sandwiched down-arrow Rényi entropy. With $\\beta=(1-\\alpha)/(2\\alpha)$ its block formula is\n\n$$\n\\widetilde H_\\alpha^\\downarrow(X\\mid B)=\n\\frac{\\log\\!\\left(\\sum_{x=0}^1\\operatorname{Tr}\\bigl[(R^\\beta A_x R^\\beta)^\\alpha\\bigr]\\right)}\n{1-\\alpha}\n\\qquad(\\alpha\\ne1).\n$$\n\nUse natural logarithms, with negative powers acting on the support and vanishing on its orthogonal complement.",
+      "id": "sandwiched-entropy",
+      "lean_fragment": "        let marginal := A0 + A1\n        if alpha = 1 then\n          let entropy := fun (A : Matrix ι ι ℂ) =>\n            (Matrix.trace (cfc (fun t : ℝ => -(t * Real.log t)) A)).re\n          entropy A0 + entropy A1 - entropy marginal\n        else\n          let scale := marginal ^ ((1 - alpha) / (2 * alpha))\n          let powerTrace := fun (A : Matrix ι ι ℂ) =>\n            (Matrix.trace ((scale * A * scale) ^ alpha)).re\n          Real.log (powerTrace A0 + powerTrace A1) / (1 - alpha)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At order one the conditional entropy is $S(A_0)+S(A_1)-S(R)$, where $S(A)=-\\operatorname{Tr}(A\\log A)$ and the scalar value at zero is defined by continuity.",
+      "id": "order-one-entropy",
+      "lean_fragment": "        if alpha = 1 then\n          let entropy := fun (A : Matrix ι ι ℂ) =>\n            (Matrix.trace (cfc (fun t : ℝ => -(t * Real.log t)) A)).re\n          entropy A0 + entropy A1 - entropy marginal\n        else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\alpha\\ne 1$, set $\\delta_\\alpha=2^{1-\\alpha}$ and $K_i=\\exp((1-\\alpha)H_i)$. The proposed bound is\n\n$$\nH_\\oplus\\le\n\\begin{cases}\n\\dfrac{1}{1-\\alpha}\\log\\!\\left(\\delta_\\alpha+\n\\dfrac{(K_1-\\delta_\\alpha)(K_2-\\delta_\\alpha)}{1-\\delta_\\alpha}\\right),\n&\\alpha\\ne 1,",
+      "id": "erasure-bound-away-from-one",
+      "lean_fragment": "      else\n        let delta := (2 : ℝ) ^ (1 - alpha)\n        let K1 := Real.exp ((1 - alpha) * H1)\n        let K2 := Real.exp ((1 - alpha) * H2)\n        Real.log (delta + (K1 - delta) * (K2 - delta) / (1 - delta)) / (1 - alpha)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2-\\dfrac{H_1H_2}{\\log 2},&\\alpha=1.\n\\end{cases}\n$$\n\nThe order-one expression is the continuous limit.",
+      "id": "erasure-bound-at-one",
+      "lean_fragment": "    let bound :=\n      if alpha = 1 then\n        H1 + H2 - H1 * H2 / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed bound is\n\n$$\nH_\\oplus\\le\n\\begin{cases}\n\\dfrac{1}{1-\\alpha}\\log\\!\\left(\\delta_\\alpha+\n\\dfrac{(K_1-\\delta_\\alpha)(K_2-\\delta_\\alpha)}{1-\\delta_\\alpha}\\right),\n&\\alpha\\ne 1,\\\\[6pt]\nH_1+H_2-\\dfrac{H_1H_2}{\\log 2},&\\alpha=1.\n\\end{cases}\n$$",
+      "id": "universal-upper-inequality",
+      "lean_fragment": "        Real.log (delta + (K1 - delta) * (K2 - delta) / (1 - delta)) / (1 - alpha)\n    conditionalEntropy out0 out1 ≤ bound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc900e421d8a974250cd71a5f4e5330e2b9a3e3b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies finite quantum side systems, two independent uniform bits and the sandwiched conditional Rényi entropy evaluated at the actual side marginal. It includes the conditional von Neumann entropy and the continuous erasure bound at order one.",
+      "credit": "Christoph Hirche, Xinyue Guan and Marco Tomamichel posed the Rényi upper bound in their 2023 paper. They cite the conjectures of Christoph Hirche and David Reeb on information combining at order one as predecessors.",
+      "motivation": "Combining two binary inputs into their parity is a basic step in channel polarization. With the input conditional entropies fixed, the conjecture asks whether two erasure channels give a sharp upper bound for the parity entropy conditioned on quantum side information.",
+      "statement": "Does the following upper bound hold for every real order $\\alpha\\in(0,2)\\cup(3,\\infty)$ and every pair of independent, equiprobable binary classical–quantum inputs described below?\n\nLet $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$ and $H_\\oplus=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$. For $\\alpha\\ne 1$, set $\\delta_\\alpha=2^{1-\\alpha}$ and $K_i=\\exp((1-\\alpha)H_i)$. The proposed bound is\n\n$$\nH_\\oplus\\le\n\\begin{cases}\n\\dfrac{1}{1-\\alpha}\\log\\!\\left(\\delta_\\alpha+\n\\dfrac{(K_1-\\delta_\\alpha)(K_2-\\delta_\\alpha)}{1-\\delta_\\alpha}\\right),\n&\\alpha\\ne 1,\\\\[6pt]\nH_1+H_2-\\dfrac{H_1H_2}{\\log 2},&\\alpha=1.\n\\end{cases}\n$$\n\nThe order-one expression is the continuous limit. Two binary erasure channels with erasure probabilities $\\varepsilon_1,\\varepsilon_2$ attain the bound. For $\\alpha\\ne1$ their input moments are $K_i=1-\\varepsilon_i+\\varepsilon_i\\delta_\\alpha$, and the parity erasure probability is $\\varepsilon_1+\\varepsilon_2-\\varepsilon_1\\varepsilon_2$.",
+      "title": "Binary erasure upper bound for Rényi information combining with quantum side information"
+    },
+    "zh": {
+      "contribution": "形式化陈述指定任意有限维量子旁系统、两个独立均匀比特，以及按实际旁信息边缘态计算的下箭头夹心 Rényi 条件熵。一阶采用冯诺依曼条件熵和擦除上界的连续极限。",
+      "credit": "Christoph Hirche、Xinyue Guan 和 Marco Tomamichel 在二〇二三年的论文中提出此 Rényi 上界猜想。论文引用 Christoph Hirche 与 David Reeb 的一阶量子信息合并猜想作为前身。",
+      "motivation": "对两个二元输入取异或是信道极化中的基本步骤。给定两个输入的条件熵，猜想询问两个二元擦除信道是否给出了以量子旁信息为条件的异或位熵的锐上界。",
+      "statement": "对任意实数阶数 $\\alpha\\in(0,2)\\cup(3,\\infty)$ 及下述任意两个独立且等概率的二元经典量子输入，以下上界是否成立？\n\n记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$，$H_\\oplus=\\widetilde H_\\alpha^\\downarrow(X_1\\oplus X_2\\mid B_1B_2)_\\tau$。当 $\\alpha\\ne1$ 时，令 $\\delta_\\alpha=2^{1-\\alpha}$，$K_i=\\exp((1-\\alpha)H_i)$。猜想中的上界为\n\n$$\nH_\\oplus\\le\n\\begin{cases}\n\\dfrac{1}{1-\\alpha}\\log\\!\\left(\\delta_\\alpha+\n\\dfrac{(K_1-\\delta_\\alpha)(K_2-\\delta_\\alpha)}{1-\\delta_\\alpha}\\right),\n&\\alpha\\ne 1,\\\\[6pt]\nH_1+H_2-\\dfrac{H_1H_2}{\\log 2},&\\alpha=1.\n\\end{cases}\n$$\n\n一阶公式是连续极限。取擦除概率分别为 $\\varepsilon_1,\\varepsilon_2$ 的两个二元擦除信道即可达到等号。对于 $\\alpha\\ne1$，其输入矩为 $K_i=1-\\varepsilon_i+\\varepsilon_i\\delta_\\alpha$，异或结果的擦除概率为 $\\varepsilon_1+\\varepsilon_2-\\varepsilon_1\\varepsilon_2$。",
+      "title": "带量子旁信息的 Rényi 信息合并二元擦除上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041754-DFEC-RenyiQuantumInformationCombiningBinaryErasureUpperBound",
+  "review_scope": {
+    "boundary_cases": "Order one uses its continuous extension, zero eigenvalues use the support and continuity conventions, and orders two and three are separate endpoint equalities.",
+    "correspondence": {
+      "conclusion": "At each selected order the parity conditional entropy is at most the erasure expression for the two input conditional entropies. The natural logarithm encloses the entire erasure moment.",
+      "correspondence": "The real order guard, four density conditions, half-weight input blocks, quarter-weight parity blocks, support powers, conditional von Neumann branch and upper comparison are all explicit in the target.",
+      "definitions": "Equation IV.1 gives the fixed-side-marginal sandwiched entropy. Equations V.3 and V.6 give the uniform input blocks and the post-gate state. The moment and baseline definitions preceding Theorem I.2 give the erasure variables.",
+      "hypotheses": "The side dimensions are arbitrary and finite. There are two positive semidefinite trace-one matrices for each input, and independent uniform input bits supply the product weights.",
+      "reviewer": "site-review--gq5o6PjRhZLMSH4E6hoke4RyvNxHkAd9oiQxkrhrqc",
+      "scope": "This is the strict outer-order upper inequality. The reversed intermediate clause and exact endpoints have separate coordinates in the paper. Erasure-channel saturation explains the comparator as in the paper.",
+      "source_statement": "Conjecture V.6 in Section V-B on PDF page 7, equation V.16, directly poses the upper inequality. Its strict outer-order clause is the frozen question, and the following sentence identifies erasure channels as equality cases."
+    },
+    "dependencies": "The mathematical inputs are the paper’s marginal sandwiched entropy, independent classical-quantum channel construction and erasure-channel curve. The Lean file imports Mathlib for its finite matrices, spectral calculus and real functions.",
+    "domains": "All permitted real orders, two arbitrary finite complex side dimensions, and four trace-one positive semidefinite matrices with binary indices.",
+    "nonvacuity": "Both intervals contain valid orders, and one-dimensional side spaces with all conditional density matrices equal to the scalar one satisfy every matrix hypothesis.",
+    "preparer": "site-publication-dc900e421d8a974250cd71a5f4e5330e2b9a3e3b",
+    "reviewer": "site-review--gq5o6PjRhZLMSH4E6hoke4RyvNxHkAd9oiQxkrhrqc",
+    "source_sha256": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638",
+    "target_digest": "39e5cd50d380f327c0e5a23992690d44cb6765b77ad9dc29b3cee1b7fd949769"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Xinyue Guan",
+      "Marco Tomamichel"
+    ],
+    "locator": "Page 7, Section Five, subsection B, the upper-bound clause of Conjecture Five dot 6 in equation Five dot 16 and the erasure-channel equality sentence that follows. The setting is specified on page 5, and the entropy is defined on page 4.",
+    "path": "README.md",
+    "prior_credit": "Hirche, Guan and Tomamichel posed the Rényi upper bound in 2023. They cite Conjecture Seven dot 2 of Hirche and Reeb as the order-one predecessor.",
+    "revision": "dc900e421d8a974250cd71a5f4e5330e2b9a3e3b",
+    "sha256": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638"
+  },
+  "source_digest": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638",
+  "sources": {
+    "README.md": {
+      "sha256": "3782f38f6ef404dd0c89661867837cd943aa0852d11b069a42beac2b948cc638"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker MatrixOrder Matrix.Norms.L2Operator ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  ∀ (alpha : ℝ), ((0 < alpha ∧ alpha < 2) ∨ 3 < alpha) →\n  ∀ (n1 n2 : ℕ)\n    (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n    (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n    (∀ x, (s1 x).PosSemidef ∧ Matrix.trace (s1 x) = 1) →\n    (∀ x, (s2 x).PosSemidef ∧ Matrix.trace (s2 x) = 1) →\n    let conditionalEntropy :=\n      fun {ι : Type} [Fintype ι] [DecidableEq ι] (A0 A1 : Matrix ι ι ℂ) =>\n        let marginal := A0 + A1\n        if alpha = 1 then\n          let entropy := fun (A : Matrix ι ι ℂ) =>\n            (Matrix.trace (cfc (fun t : ℝ => -(t * Real.log t)) A)).re\n          entropy A0 + entropy A1 - entropy marginal\n        else\n          let scale := marginal ^ ((1 - alpha) / (2 * alpha))\n          let powerTrace := fun (A : Matrix ι ι ℂ) =>\n            (Matrix.trace ((scale * A * scale) ^ alpha)).re\n          Real.log (powerTrace A0 + powerTrace A1) / (1 - alpha)\n    let H1 := conditionalEntropy ((1 / 2 : ℂ) • s1 0) ((1 / 2 : ℂ) • s1 1)\n    let H2 := conditionalEntropy ((1 / 2 : ℂ) • s2 0) ((1 / 2 : ℂ) • s2 1)\n    let out0 := (1 / 4 : ℂ) • (s1 0 ⊗ₖ s2 0 + s1 1 ⊗ₖ s2 1)\n    let out1 := (1 / 4 : ℂ) • (s1 0 ⊗ₖ s2 1 + s1 1 ⊗ₖ s2 0)\n    let bound :=\n      if alpha = 1 then\n        H1 + H2 - H1 * H2 / Real.log 2\n      else\n        let delta := (2 : ℝ) ^ (1 - alpha)\n        let K1 := Real.exp ((1 - alpha) * H1)\n        let K2 := Real.exp ((1 - alpha) * H2)\n        Real.log (delta + (K1 - delta) * (K2 - delta) / (1 - delta)) / (1 - alpha)\n    conditionalEntropy out0 out1 ≤ bound\n",
+    "state": "preparing",
+    "target_digest": "39e5cd50d380f327c0e5a23992690d44cb6765b77ad9dc29b3cee1b7fd949769"
+  },
+  "target_id": "proposition"
+}
